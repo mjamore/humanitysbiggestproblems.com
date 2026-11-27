@@ -1,19 +1,29 @@
-import { AuthButton } from "@/components/auth-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense } from "react"
+
+import { AuthButton } from "@/components/auth/auth-button"
+import { EnvVarWarning } from "@/components/auth/env-var-warning"
+import { Section } from "@/components/patterns/section"
+import { SiteHeader } from "@/components/patterns/site-header"
+import { hasEnvVars } from "@/lib/supabase/config"
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen">
-      <nav className="border-b border-foreground/10">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 text-sm">
-          <Link href="/" className="font-semibold">Humanity&apos;s Biggest Problems</Link>
-          {!hasEnvVars ? <EnvVarWarning /> : <Suspense><AuthButton /></Suspense>}
-        </div>
-      </nav>
-      <div className="mx-auto max-w-5xl p-5">{children}</div>
-    </main>
-  );
+    <>
+      <SiteHeader
+        brand="Humanity's Biggest Problems"
+        action={
+          hasEnvVars ? (
+            <Suspense>
+              <AuthButton />
+            </Suspense>
+          ) : (
+            <EnvVarWarning />
+          )
+        }
+      />
+      <main>
+        <Section>{children}</Section>
+      </main>
+    </>
+  )
 }

@@ -1,150 +1,285 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DESIGN TOKENS: the source of truth for every Design Token value.
+ *
+ * - Values live ONLY in `:root` (light + mode-independent) and `.dark` (dark overrides).
+ * - `@theme inline` maps each token name into Tailwind so utilities (`bg-primary`,
+ *   `p-4`, `text-sm`, `shadow-md`, ...) read the live CSS variable. This is what lets the
+ *   Design System Page preview Token Overrides instantly.
+ * - Only tokens native to shadcn/ui or Tailwind are used (docs/adr/0017).
+ * - Every token here must be listed in lib/design-system/token-manifest.ts (enforced by tests).
+ * - Font families `--font-sans`, `--font-mono` and `--font-serif` are set by next/font in
+ *   app/layout.tsx. Headings read `--font-heading`, which points at one of them.
+ * - Brand: dark mode is the default theme (docs/brand-spec.md). The three Field colors are
+ *   `--chart-1` (Mathematics), `--chart-2` (Natural science) and `--chart-3` (Computer science).
+ */
+
+@theme inline {
+  /* Typography: families */
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+
+  /* Color (shadcn/ui) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius (shadcn/ui): every step derives from --radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Spacing (Tailwind): every p-*, m-*, gap-*, w-*, h-* is a multiple of --spacing */
+  --spacing: var(--spacing);
+
+  /* Typography: sizes and their paired line heights (Tailwind) */
+  --text-xs: var(--text-xs);
+  --text-xs--line-height: var(--text-xs--line-height);
+  --text-sm: var(--text-sm);
+  --text-sm--line-height: var(--text-sm--line-height);
+  --text-base: var(--text-base);
+  --text-base--line-height: var(--text-base--line-height);
+  --text-lg: var(--text-lg);
+  --text-lg--line-height: var(--text-lg--line-height);
+  --text-xl: var(--text-xl);
+  --text-xl--line-height: var(--text-xl--line-height);
+  --text-2xl: var(--text-2xl);
+  --text-2xl--line-height: var(--text-2xl--line-height);
+  --text-3xl: var(--text-3xl);
+  --text-3xl--line-height: var(--text-3xl--line-height);
+  --text-4xl: var(--text-4xl);
+  --text-4xl--line-height: var(--text-4xl--line-height);
+  --text-5xl: var(--text-5xl);
+  --text-5xl--line-height: var(--text-5xl--line-height);
+  --text-6xl: var(--text-6xl);
+  --text-6xl--line-height: var(--text-6xl--line-height);
+  --text-7xl: var(--text-7xl);
+  --text-7xl--line-height: var(--text-7xl--line-height);
+  --text-8xl: var(--text-8xl);
+  --text-8xl--line-height: var(--text-8xl--line-height);
+  --text-9xl: var(--text-9xl);
+  --text-9xl--line-height: var(--text-9xl--line-height);
+
+  /* Typography: weights, line heights, letter spacing (Tailwind) */
+  --font-weight-thin: var(--font-weight-thin);
+  --font-weight-extralight: var(--font-weight-extralight);
+  --font-weight-light: var(--font-weight-light);
+  --font-weight-normal: var(--font-weight-normal);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+  --font-weight-extrabold: var(--font-weight-extrabold);
+  --font-weight-black: var(--font-weight-black);
+  --leading-tight: var(--leading-tight);
+  --leading-snug: var(--leading-snug);
+  --leading-normal: var(--leading-normal);
+  --leading-relaxed: var(--leading-relaxed);
+  --leading-loose: var(--leading-loose);
+  --tracking-tighter: var(--tracking-tighter);
+  --tracking-tight: var(--tracking-tight);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: var(--tracking-wide);
+  --tracking-wider: var(--tracking-wider);
+  --tracking-widest: var(--tracking-widest);
+
+  /* Shadow (Tailwind) */
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+
+:root {
+  /* Typography: families (--font-sans, --font-mono and --font-serif come from next/font) */
+  --font-heading: var(--font-serif);
+
+  /* Color: light mode, warm paper and ink */
+  --background: oklch(0.967 0.011 89.722);
+  --foreground: oklch(0.204 0.013 264.235);
+  --card: oklch(0.994 0.007 88.641);
+  --card-foreground: oklch(0.204 0.013 264.235);
+  --popover: oklch(0.994 0.007 88.641);
+  --popover-foreground: oklch(0.204 0.013 264.235);
+  --primary: oklch(0.515 0.108 68.76);
+  --primary-foreground: oklch(0.994 0.007 88.641);
+  --secondary: oklch(0.938 0.016 86.427);
+  --secondary-foreground: oklch(0.204 0.013 264.235);
+  --muted: oklch(0.938 0.016 86.427);
+  --muted-foreground: oklch(0.491 0.019 262.681);
+  --accent: oklch(0.908 0.02 87.519);
+  --accent-foreground: oklch(0.204 0.013 264.235);
+  --destructive: oklch(0.54 0.22 27.325);
+  --border: oklch(0.204 0.013 264.235 / 12%);
+  --input: oklch(0.204 0.013 264.235 / 18%);
+  --ring: oklch(0.515 0.108 68.76);
+  --chart-1: oklch(0.515 0.108 68.76);
+  --chart-2: oklch(0.536 0.093 178.428);
+  --chart-3: oklch(0.529 0.185 272.995);
+  --chart-4: oklch(0.56 0.16 27.61);
+  --chart-5: oklch(0.56 0.12 115.824);
+  --sidebar: oklch(0.994 0.007 88.641);
+  --sidebar-foreground: oklch(0.204 0.013 264.235);
+  --sidebar-primary: oklch(0.515 0.108 68.76);
+  --sidebar-primary-foreground: oklch(0.994 0.007 88.641);
+  --sidebar-accent: oklch(0.908 0.02 87.519);
+  --sidebar-accent-foreground: oklch(0.204 0.013 264.235);
+  --sidebar-border: oklch(0.204 0.013 264.235 / 12%);
+  --sidebar-ring: oklch(0.515 0.108 68.76);
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Spacing */
+  --spacing: 0.25rem;
+
+  /* Typography: sizes and paired line heights */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+
+  /* Typography: weights */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* Typography: line heights */
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Typography: letter spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  /* Shadow */
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.dark {
+  /* Color: dark mode (the default), near-black and warm cream with an amber accent */
+  --background: oklch(0.149 0.009 263.967);
+  --foreground: oklch(0.929 0.016 86.427);
+  --card: oklch(0.168 0.012 260.621);
+  --card-foreground: oklch(0.929 0.016 86.427);
+  --popover: oklch(0.19 0.016 261.562);
+  --popover-foreground: oklch(0.929 0.016 86.427);
+  --primary: oklch(0.801 0.124 78.654);
+  --primary-foreground: oklch(0.149 0.009 263.967);
+  --secondary: oklch(0.209 0.019 266.071);
+  --secondary-foreground: oklch(0.929 0.016 86.427);
+  --muted: oklch(0.19 0.016 261.562);
+  --muted-foreground: oklch(0.75 0.015 264.476);
+  --accent: oklch(0.209 0.019 266.071);
+  --accent-foreground: oklch(0.929 0.016 86.427);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.929 0.016 86.427 / 8%);
+  --input: oklch(0.929 0.016 86.427 / 14%);
+  --ring: oklch(0.801 0.124 78.654);
+  --chart-1: oklch(0.801 0.124 78.654);
+  --chart-2: oklch(0.756 0.112 178.229);
+  --chart-3: oklch(0.751 0.129 276.983);
+  --chart-4: oklch(0.74 0.126 27.61);
+  --chart-5: oklch(0.829 0.125 115.824);
+  --sidebar: oklch(0.168 0.012 260.621);
+  --sidebar-foreground: oklch(0.929 0.016 86.427);
+  --sidebar-primary: oklch(0.801 0.124 78.654);
+  --sidebar-primary-foreground: oklch(0.149 0.009 263.967);
+  --sidebar-accent: oklch(0.209 0.019 266.071);
+  --sidebar-accent-foreground: oklch(0.929 0.016 86.427);
+  --sidebar-border: oklch(0.929 0.016 86.427 / 8%);
+  --sidebar-ring: oklch(0.801 0.124 78.654);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* Landing page */
-.hbp-grid {
-  background-image:
-    linear-gradient(to right, rgba(236, 231, 220, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(236, 231, 220, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
-}
-
-.hbp-pulse {
-  stroke-dasharray: 0.07 0.93;
-  stroke-dashoffset: 1;
-  animation: hbp-travel 6s linear infinite;
-}
-
-.hbp-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hbp-breathe 5s ease-in-out infinite;
-}
-
-.hbp-ping {
-  animation: hbp-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.hbp-rise {
-  animation: hbp-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.hbp-card:hover {
-  border-color: color-mix(in srgb, var(--field) 45%, transparent);
-}
-
-@keyframes hbp-travel {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes hbp-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(1.35);
-    opacity: 0.25;
-  }
-}
-
-@keyframes hbp-ping {
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-@keyframes hbp-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hbp-pulse {
-    display: none;
-  }
-  .hbp-ring,
-  .hbp-ping,
-  .hbp-rise {
-    animation: none;
+  html {
+    @apply font-sans;
   }
 }

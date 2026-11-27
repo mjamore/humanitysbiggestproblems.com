@@ -1,0 +1,5 @@
+# Only expose Design Tokens that shadcn/ui or Tailwind already define
+
+The design system adds no token vocabulary of its own: no derived controls (no type-scale ratio, no shadow color/strength knob), and no semantic aliases such as `--space-section`. Every Editable Token is a variable that shadcn/ui (colors, `--radius`, font families) or Tailwind v4 (`--spacing`, `--text-*` with their paired line heights, `--font-weight-*`, `--leading-*`, `--tracking-*`, `--shadow-*`) already defines. Every other Tailwind theme variable (breakpoints, containers, easing, blur, etc.) is a Fixed Token, listed by name so it can be made editable later.
+
+We chose this so the Starter stays close to the upstream defaults that agents and docs already know, so upgrades to shadcn/ui and Tailwind stay cheap, and so a Token Patch is always expressed in variables any shadcn/Tailwind developer recognises. The cost is coarser control: for example, a Project cannot change "section spacing" independently of the global spacing unit without adding its own token, which it should do deliberately and record in its own ADR.

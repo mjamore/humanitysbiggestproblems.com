@@ -292,3 +292,71 @@ _Avoid_: Agent consensus, popularity
 
 **Evidence Boundary**:
 Scientific status follows declared Validation Standards, acceptance criteria, and public evidence. Human authority, credentials, popularity, and ego cannot override contradictory evidence; governance and research direction still require human judgment.
+
+## Design system
+
+Terms for how the site's UI is built. They come from [web-starter](https://github.com/mjamore/web-starter), the template this site's design system was copied from. See `DESIGN.md` for the rules.
+
+**Design Token**:
+A named design value (a color, font, size, spacing unit, radius, shadow, etc.) that components reference instead of a raw value.
+_Avoid_: variable, theme value, style constant
+
+**Editable Token**:
+A Design Token that can be changed live in the Design System Page.
+_Avoid_: configurable token
+
+**Fixed Token**:
+A Design Token that exists in code and is documented, but cannot yet be changed in the Design System Page. Fixed Tokens are always listed explicitly so they can be promoted to Editable Tokens later.
+_Avoid_: hidden token, internal token
+
+**Token Manifest**:
+The single list of every Design Token's name, category, and whether it is Editable or Fixed. It names tokens but never holds their values.
+_Avoid_: token registry, token config, token map
+
+**Token Override**:
+A temporary, browser-local replacement value for an Editable Token, applied across the whole app while experimenting. It never changes the codebase on its own.
+_Avoid_: draft theme, local theme, customization
+
+**Token Patch**:
+The export from the Design System Page: a self-contained, agent-readable document describing which Design Tokens changed and how to apply them to the codebase. It is the only way Token Overrides reach the code.
+_Avoid_: theme export, theme file, token dump
+
+**Brand Spec**:
+The description of the site's look (palette, type, Field colors, do's and don'ts) in `docs/brand-spec.md`. It is the input used to choose Design Token values, never a replacement for `DESIGN.md`.
+_Avoid_: style guide, design doc
+
+**Field Color**:
+The color that identifies a Field in the UI. Each is a chart Design Token: Mathematics `--chart-1`, Natural science `--chart-2`, Computer science `--chart-3`.
+_Avoid_: category color
+
+**Style**:
+The shadcn/ui style (Luma) that the Primitives' source code was generated from, which determines their built-in shape and sizing. It is not a Design Token.
+_Avoid_: theme, look, preset
+
+**Primitive**:
+A foundational UI component sourced from shadcn/ui (button, dialog, card, input, etc.), in `components/ui/`. Its look changes only through Design Tokens or new variants, never through one-off styling at the call site.
+_Avoid_: base component, atom, UI element
+
+**Pattern**:
+A reusable composition of Primitives that recurs across Pages (e.g. a Section, a Hero, the Candidate Board), in `components/patterns/`.
+_Avoid_: block, composite, molecule, widget
+
+**Feature Component**:
+A component that adds behavior (data, auth) by composing Primitives and Patterns, such as the sign-in form. It follows the same token rules as a Pattern but is not shown in the Showcase.
+_Avoid_: smart component, container component
+
+**Page**:
+A route in `app/` that only arranges Patterns, Primitives and Feature Components and introduces no styling of its own.
+_Avoid_: screen, view
+
+**Design System Page**:
+The dev-only `/design-system` route: shows every Primitive and Pattern alongside the Editable Tokens, so token changes can be previewed across components.
+_Avoid_: style guide, storybook, playground
+
+**Token Panel**:
+The part of the Design System Page where Editable Tokens are changed, Fixed Tokens are shown, and a Token Patch is exported.
+_Avoid_: editor, controls, settings
+
+**Showcase**:
+The part of the Design System Page that displays every Primitive and Pattern in its variants and states, plus a preview of the home Page.
+_Avoid_: gallery, demo, examples

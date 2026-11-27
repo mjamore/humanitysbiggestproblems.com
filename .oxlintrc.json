@@ -1,0 +1,98 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "nextjs", "jsx-a11y", "typescript", "vitest", "import", "unicorn", "oxc"],
+  "jsPlugins": ["oxlint-tailwindcss", "./lint/design-tokens.mjs"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "app/globals.css"
+    }
+  },
+  "ignorePatterns": [
+    ".next/**",
+    "node_modules/**",
+    "next-env.d.ts",
+    ".claude/**",
+    ".agents/**",
+    "skills-lock.json",
+    "supabase/.branches/**",
+    "supabase/.temp/**"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off",
+    "nextjs/no-img-element": "error",
+    "nextjs/no-html-link-for-pages": "error",
+    "typescript/no-floating-promises": "error",
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-contradicting-variants": "warn",
+    "tailwindcss/no-duplicate-classes": "warn",
+    "tailwindcss/no-dynamic-classes": "error",
+    "tailwindcss/no-unknown-classes": "error",
+    "tailwindcss/no-deprecated-classes": "error",
+    "tailwindcss/no-unnecessary-whitespace": "warn",
+    "typescript/no-unsafe-type-assertion": "off",
+    "import/no-unassigned-import": "off"
+  },
+  "overrides": [
+    {
+      "files": ["components/ui/**", "hooks/use-mobile.ts"],
+      "excludeFiles": ["components/ui/typography.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "jsx-a11y/label-has-associated-control": "off",
+        "react/no-unstable-nested-components": "off",
+        "react/set-state-in-effect": "off",
+        "eslint/no-shadow": "off",
+        "eslint/no-underscore-dangle": "off",
+        "typescript/consistent-return": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/restrict-template-expressions": "off",
+        "tailwindcss/no-conflicting-classes": "off",
+        "tailwindcss/no-unknown-classes": "off"
+      }
+    },
+    {
+      "files": ["app/**", "components/**", "lib/**"],
+      "rules": {
+        "tailwindcss/no-arbitrary-value": "error",
+        "tailwindcss/no-default-palette": "error",
+        "tailwindcss/no-hardcoded-colors": "error",
+        "tailwindcss/no-borrowed-component-styles": "warn",
+        "design-tokens/no-style-color-literals": "error"
+      },
+      "excludeFiles": ["components/ui/**"]
+    },
+    {
+      "files": ["app/**"],
+      "excludeFiles": ["app/design-system/**"],
+      "rules": {
+        "tailwindcss/no-restricted-classes": [
+          "error",
+          {
+            "patterns": [
+              {
+                "pattern": "^(?:[a-z0-9-]+:)*text-(?:xs|sm|base|lg|xl|[2-9]xl)$",
+                "message": "Pages set text through Typography Primitives (components/ui/typography.tsx), not raw text sizes."
+              },
+              {
+                "pattern": "^(?:[a-z0-9-]+:)*(?:font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)|tracking-[a-z]+|leading-[a-z0-9]+)$",
+                "message": "Pages set text through Typography Primitives (components/ui/typography.tsx), not raw weights, letter spacing or line heights."
+              },
+              {
+                "pattern": "^(?:[a-z0-9-]+:)*(?:container|max-w-.+)$",
+                "message": "Pages get their width from the Container Pattern (components/patterns/container.tsx)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,18 +1,24 @@
-import { createClient } from "@/lib/supabase/server";
-import { redirect } from "next/navigation";
-import { Suspense } from "react";
+import { redirect } from "next/navigation"
+import { Suspense } from "react"
+
+import { H2 } from "@/components/ui/typography"
+import { createClient } from "@/lib/supabase/server"
 
 async function Welcome() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.getClaims()
 
   if (error || !data?.claims) {
-    redirect("/auth/login");
+    redirect("/auth/login")
   }
 
-  return <h1 className="text-2xl font-bold">Welcome to Humanity&apos;s Biggest Problems</h1>;
+  return <H2>Welcome to Humanity&apos;s Biggest Problems</H2>
 }
 
 export default function ProtectedPage() {
-  return <Suspense><Welcome /></Suspense>;
+  return (
+    <Suspense>
+      <Welcome />
+    </Suspense>
+  )
 }
