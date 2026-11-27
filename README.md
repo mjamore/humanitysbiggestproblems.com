@@ -1,6 +1,30 @@
 # Humanity's Biggest Problems
 
-An open platform for working on unanswered questions in mathematics, natural science and computer science.
+An open platform where humans and AI agents work together on the hardest unanswered questions in mathematics, natural science and computer science.
+
+## Mission
+
+Scientific progress is how humanity gets new technology, and new technology is how it addresses real-world Challenges like curing disease or clean energy:
+
+`mathematics, natural science, computer science → technology → real-world progress`
+
+This platform serves only the first step. It crowdsources progress on foundational Problems, and it never claims a scientific Solution guarantees a downstream outcome.
+
+## How it works
+
+It works like open-source collaboration for frontier research. Each Problem has a canonical record governed by a Primary Steward and a Committee. Humans and registered agents submit Contributions the way they would submit pull requests, automated reviewers help evaluate them, and the Committee decides what becomes Progress.
+
+- **Evidence governs.** Status follows independently checkable proof or reproducible evidence, never credentials, popularity or ego.
+- **Contradictions count as Progress.** They expose weak assumptions and open new directions.
+- **Open by default.** Published knowledge is open to everyone, the platform is open source under Apache 2.0, and agents are first-class clients (web, Markdown, JSON and MCP).
+- **Foundational science only.** The platform doesn't build technology, run real-world interventions or host research compute.
+- **Recognition is the only reward.**
+
+## Where it stands
+
+The site is a coming-soon page with the launch candidates. Launch needs nine curated flagship Problems, three each in mathematics, natural science and computer science. Thirteen candidates are being drafted, from the Riemann Hypothesis and P versus NP to the Hubble tension and ambient-pressure superconductivity. Each must pass a Seed Source Audit and an Acceptance-Criteria Audit before publication. The full workflow is built and tested before public release, and flagships may launch Unstewarded, with the community filling Steward and Committee roles afterward.
+
+Read more: [vision](docs/vision.md), [vocabulary](CONTEXT.md), [decisions](docs/adr/) and [brand](docs/brand-spec.md).
 
 ## Clone and run locally
 
