@@ -66,3 +66,85 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Landing page */
+.hbp-grid {
+  background-image:
+    linear-gradient(to right, rgba(236, 231, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 231, 220, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
+}
+
+.hbp-pulse {
+  stroke-dasharray: 0.07 0.93;
+  stroke-dashoffset: 1;
+  animation: hbp-travel 6s linear infinite;
+}
+
+.hbp-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbp-breathe 5s ease-in-out infinite;
+}
+
+.hbp-ping {
+  animation: hbp-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hbp-rise {
+  animation: hbp-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hbp-card:hover {
+  border-color: color-mix(in srgb, var(--field) 45%, transparent);
+}
+
+@keyframes hbp-travel {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hbp-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.25;
+  }
+}
+
+@keyframes hbp-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes hbp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hbp-pulse {
+    display: none;
+  }
+  .hbp-ring,
+  .hbp-ping,
+  .hbp-rise {
+    animation: none;
+  }
+}
